@@ -1,0 +1,68 @@
+-- ============================================================
+-- 医院诊疗系统 数据库初始化脚本 (SQLite / 可在 Navicat 中执行)
+-- 表结构参考实验指导书，字段长度已调整为合适大小
+-- ============================================================
+
+-- 科室表
+CREATE TABLE IF NOT EXISTS Department (
+    ID   VARCHAR(32) PRIMARY KEY,
+    NAME VARCHAR(50) NOT NULL
+);
+
+-- 医生表
+CREATE TABLE IF NOT EXISTS Doctor (
+    ID            VARCHAR(32) PRIMARY KEY,
+    EMPLOYEENO    VARCHAR(32) NOT NULL,
+    NAME          VARCHAR(50) NOT NULL,
+    DEPARTMENT_ID VARCHAR(32),
+    FOREIGN KEY (DEPARTMENT_ID) REFERENCES Department(ID)
+);
+
+-- 患者表
+CREATE TABLE IF NOT EXISTS Patient (
+    ID               VARCHAR(32) PRIMARY KEY,
+    ID_CARD          VARCHAR(20) NOT NULL,
+    NAME             VARCHAR(50) NOT NULL,
+    SEX              INTEGER,
+    DOB              VARCHAR(20),
+    HEIGHT           REAL,
+    WEIGHT           REAL,
+    MOBILEPHONE      VARCHAR(20),
+    AGE              INTEGER,
+    CREATEDTIMESTAMP VARCHAR(32)
+);
+
+-- 用户表
+CREATE TABLE IF NOT EXISTS User (
+    ID       VARCHAR(32) PRIMARY KEY,
+    FULLNAME VARCHAR(50),
+    USERNAME VARCHAR(50) NOT NULL UNIQUE,
+    PASSWORD VARCHAR(50) NOT NULL
+);
+
+-- 操作记录表
+CREATE TABLE IF NOT EXISTS History (
+    ID        VARCHAR(32) PRIMARY KEY,
+    USER_ID   VARCHAR(32),
+    EVENT     VARCHAR(200),
+    TIMESTAMP VARCHAR(32)
+);
+
+-- ---------- 初始数据 ----------
+INSERT INTO User (ID, FULLNAME, USERNAME, PASSWORD)
+VALUES ('u-admin', '系统管理员', 'admin', '123456');
+
+INSERT INTO Department (ID, NAME) VALUES ('d-01', '心血管内科');
+INSERT INTO Department (ID, NAME) VALUES ('d-02', '骨科');
+INSERT INTO Department (ID, NAME) VALUES ('d-03', '儿科');
+
+INSERT INTO Doctor (ID, EMPLOYEENO, NAME, DEPARTMENT_ID) VALUES ('doc-01', 'E1001', '张明', 'd-01');
+INSERT INTO Doctor (ID, EMPLOYEENO, NAME, DEPARTMENT_ID) VALUES ('doc-02', 'E1002', '李红', 'd-02');
+INSERT INTO Doctor (ID, EMPLOYEENO, NAME, DEPARTMENT_ID) VALUES ('doc-03', 'E1003', '王芳', 'd-03');
+
+INSERT INTO Patient (ID, ID_CARD, NAME, SEX, DOB, HEIGHT, WEIGHT, MOBILEPHONE, AGE, CREATEDTIMESTAMP)
+VALUES ('p-0001', '441900199001010011', '陈建国', 1, '1990-01-01', 175.0, 70.5, '13800138001', 35, '2026-01-01 09:00:00');
+INSERT INTO Patient (ID, ID_CARD, NAME, SEX, DOB, HEIGHT, WEIGHT, MOBILEPHONE, AGE, CREATEDTIMESTAMP)
+VALUES ('p-0002', '441900199203050022', '刘晓梅', 2, '1992-03-05', 162.0, 52.0, '13800138002', 33, '2026-01-02 10:30:00');
+INSERT INTO Patient (ID, ID_CARD, NAME, SEX, DOB, HEIGHT, WEIGHT, MOBILEPHONE, AGE, CREATEDTIMESTAMP)
+VALUES ('p-0003', '441900198511120033', '赵国强', 1, '1985-11-12', 178.5, 82.0, '13800138003', 40, '2026-01-03 14:15:00');

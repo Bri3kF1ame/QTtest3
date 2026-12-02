@@ -1,0 +1,15 @@
+# 编译中间产物
+build/
+*.o
+*.obj
+Makefile*
+*.qmake.stash
+*.Debug
+*.Release
+
+# Qt Creator 用户文件
+*.user
+*.user.*
+
+# 运行时生成的数据库（首次运行自动重建）
+hospital.db
