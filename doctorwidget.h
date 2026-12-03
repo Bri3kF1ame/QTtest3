@@ -6,7 +6,7 @@
 class QSqlTableModel;
 class QTableView;
 
-// 医生信息管理
+
 class DoctorWidget : public QWidget
 {
     Q_OBJECT
@@ -27,4 +27,4 @@ private:
     QString         m_userId;
 };
 
-#endif // DOCTORWIDGET_H
+#endif

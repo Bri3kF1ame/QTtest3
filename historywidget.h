@@ -7,7 +7,7 @@ class QSqlQueryModel;
 class QTableView;
 class QLineEdit;
 
-// 操作记录查询（选做）：显示用户登录及增删改查的历史
+
 class HistoryWidget : public QWidget
 {
     Q_OBJECT
@@ -27,4 +27,4 @@ private:
     QLineEdit      *m_search;
 };
 
-#endif // HISTORYWIDGET_H
+#endif

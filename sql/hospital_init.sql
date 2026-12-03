@@ -1,15 +1,8 @@
--- ============================================================
--- 医院诊疗系统 数据库初始化脚本 (SQLite / 可在 Navicat 中执行)
--- 表结构参考实验指导书，字段长度已调整为合适大小
--- ============================================================
-
--- 科室表
 CREATE TABLE IF NOT EXISTS Department (
     ID   VARCHAR(32) PRIMARY KEY,
     NAME VARCHAR(50) NOT NULL
 );
 
--- 医生表
 CREATE TABLE IF NOT EXISTS Doctor (
     ID            VARCHAR(32) PRIMARY KEY,
     EMPLOYEENO    VARCHAR(32) NOT NULL,
@@ -18,7 +11,6 @@ CREATE TABLE IF NOT EXISTS Doctor (
     FOREIGN KEY (DEPARTMENT_ID) REFERENCES Department(ID)
 );
 
--- 患者表
 CREATE TABLE IF NOT EXISTS Patient (
     ID               VARCHAR(32) PRIMARY KEY,
     ID_CARD          VARCHAR(20) NOT NULL,
@@ -32,7 +24,6 @@ CREATE TABLE IF NOT EXISTS Patient (
     CREATEDTIMESTAMP VARCHAR(32)
 );
 
--- 用户表
 CREATE TABLE IF NOT EXISTS User (
     ID       VARCHAR(32) PRIMARY KEY,
     FULLNAME VARCHAR(50),
@@ -40,7 +31,6 @@ CREATE TABLE IF NOT EXISTS User (
     PASSWORD VARCHAR(50) NOT NULL
 );
 
--- 操作记录表
 CREATE TABLE IF NOT EXISTS History (
     ID        VARCHAR(32) PRIMARY KEY,
     USER_ID   VARCHAR(32),
@@ -48,7 +38,6 @@ CREATE TABLE IF NOT EXISTS History (
     TIMESTAMP VARCHAR(32)
 );
 
--- ---------- 初始数据 ----------
 INSERT INTO User (ID, FULLNAME, USERNAME, PASSWORD)
 VALUES ('u-admin', '系统管理员', 'admin', '123456');
 

@@ -9,7 +9,7 @@ class DoctorWidget;
 class DeptWidget;
 class HistoryWidget;
 
-// 主窗口：QStackedWidget 承载欢迎页与各管理页面
+
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
@@ -36,4 +36,4 @@ private:
     QString         m_fullName;
 };
 
-#endif // MAINWINDOW_H
+#endif

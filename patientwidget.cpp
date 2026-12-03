@@ -20,7 +20,7 @@
 PatientWidget::PatientWidget(const QString &userId, QWidget *parent)
     : QWidget(parent), m_userId(userId)
 {
-    // ---------- Model ----------
+
     m_model = new QSqlTableModel(this, DbManager::instance().database());
     m_model->setTable(QStringLiteral("Patient"));
     m_model->setEditStrategy(QSqlTableModel::OnManualSubmit);
@@ -37,7 +37,7 @@ PatientWidget::PatientWidget(const QString &userId, QWidget *parent)
     m_model->setHeaderData(9, Qt::Horizontal, QStringLiteral("创建时间"));
     m_model->select();
 
-    // ---------- View ----------
+
     m_view = new QTableView(this);
     m_view->setModel(m_model);
     m_view->setSelectionBehavior(QAbstractItemView::SelectRows);
@@ -57,10 +57,10 @@ PatientWidget::PatientWidget(const QString &userId, QWidget *parent)
     m_view->setColumnWidth(7, 120);
     m_view->setColumnWidth(8, 60);
 
-    // 性别列使用自定义代理
+
     m_view->setItemDelegateForColumn(3, new SexDelegate(this));
 
-    // ---------- 工具栏 ----------
+
     auto *backBtn    = new QPushButton(QStringLiteral("< 返回"), this);
     m_search         = new QLineEdit(this);
     m_search->setPlaceholderText(QStringLiteral("输入姓名 / 身份证 / 手机号查找"));
@@ -127,7 +127,7 @@ void PatientWidget::onSearch()
         onClearSearch();
         return;
     }
-    // 转义单引号，防止 SQL 注入 / 语法错误
+
     const QString safe = QString(kw).replace(QLatin1Char('\''), QLatin1String("''"));
     const QString filter = QStringLiteral("NAME LIKE '%%1%' OR ID_CARD LIKE '%%1%' OR MOBILEPHONE LIKE '%%1%'")
                                .arg(safe);
@@ -170,7 +170,7 @@ void PatientWidget::onAdd()
 
     QString err;
     const QSqlRecord rec = dlg.record();
-    // 新增时检查身份证重复，避免产生重复数据
+
     if (idCardExists(rec.value(QStringLiteral("ID_CARD")).toString(), QString())) {
         QMessageBox::warning(this, QStringLiteral("重复数据"),
             QStringLiteral("该身份证号已存在，不能重复添加！"));
@@ -205,7 +205,7 @@ void PatientWidget::onEdit()
         return;
 
     const QSqlRecord newRec = dlg.record();
-    // 修改时检查身份证是否被其它记录占用（排除自身 ID）
+
     if (idCardExists(newRec.value(QStringLiteral("ID_CARD")).toString(),
                      oldRec.value(QStringLiteral("ID")).toString())) {
         QMessageBox::warning(this, QStringLiteral("重复数据"),
@@ -222,7 +222,7 @@ void PatientWidget::onEdit()
         m_model->revertAll();
         return;
     }
-    m_model->select();                       // 修改后重新查询，确保 TableView 正确刷新
+    m_model->select();
     log(QStringLiteral("修改患者：") + newRec.value(QStringLiteral("NAME")).toString());
     showStatus(QStringLiteral("修改成功，共 %1 条记录").arg(m_model->rowCount()));
     QMessageBox::information(this, QStringLiteral("成功"), QStringLiteral("患者信息已更新。"));

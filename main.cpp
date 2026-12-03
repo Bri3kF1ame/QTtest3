@@ -14,13 +14,13 @@ int main(int argc, char *argv[])
     QApplication a(argc, argv);
     a.setApplicationName(QStringLiteral("医院诊疗系统"));
 
-    // 加载 Qt 自带中文翻译，使 QMessageBox 的 确定/是/否/取消 等按钮显示中文
+
     QTranslator *qtTr = new QTranslator(&a);
     if (qtTr->load(QLibraryInfo::path(QLibraryInfo::TranslationsPath)
                    + QStringLiteral("/qtbase_zh_CN.qm")))
         a.installTranslator(qtTr);
 
-    // 显式加载中文字体，避免部分环境下中文显示为方块
+
     int id = QFontDatabase::addApplicationFont(QStringLiteral("C:/Windows/Fonts/msyh.ttc"));
     if (id >= 0) {
         const QStringList fams = QFontDatabase::applicationFontFamilies(id);
@@ -28,7 +28,7 @@ int main(int argc, char *argv[])
             a.setFont(QFont(fams.first(), 10));
     }
 
-    // 打开数据库，失败则明确提示
+
     QString error;
     if (!DbManager::instance().open(&error)) {
         QMessageBox::critical(nullptr, QStringLiteral("数据库错误"),

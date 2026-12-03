@@ -48,7 +48,7 @@ bool DbManager::open(QString *error)
         return false;
     }
 
-    // 建表（IF NOT EXISTS：不破坏已有数据）
+
     const QStringList ddl = {
         QStringLiteral("CREATE TABLE IF NOT EXISTS Department ("
                        "ID VARCHAR(32) PRIMARY KEY, "
@@ -96,7 +96,7 @@ bool DbManager::open(QString *error)
 
 void DbManager::seed(const QSqlDatabase &db)
 {
-    // 仅在表为空时写入初始数据，避免覆盖用户修改
+
     if (rowCount(db, QStringLiteral("User")) == 0) {
         exec(QStringLiteral("INSERT INTO User (ID, FULLNAME, USERNAME, PASSWORD) "
                             "VALUES ('u-admin','系统管理员','admin','123456')"));

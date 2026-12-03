@@ -22,7 +22,7 @@ MainWindow::MainWindow(const QString &userId, const QString &fullName, QWidget *
 
     m_stack = new QStackedWidget(this);
 
-    // ---------- 欢迎页（参考图：科室管理 / 医生管理 / 患者管理） ----------
+
     m_welcome = new QWidget(this);
     auto *welcomeTitle = new QLabel(QStringLiteral("欢迎，%1").arg(m_fullName), m_welcome);
     welcomeTitle->setAlignment(Qt::AlignCenter);
@@ -51,7 +51,7 @@ MainWindow::MainWindow(const QString &userId, const QString &fullName, QWidget *
 
     auto *devLabel = new QLabel(
         QStringLiteral("开发者信息：学号 %1    姓名 %2")
-            .arg(QLatin1String(DEV_STUDENT_ID), QLatin1String(DEV_STUDENT_NAME)), m_welcome);
+            .arg(QStringLiteral("2024414290428"), QStringLiteral("莫琳")), m_welcome);
     devLabel->setAlignment(Qt::AlignCenter);
     devLabel->setStyleSheet(QStringLiteral("color:#888; font-size:10pt;"));
 
@@ -64,7 +64,7 @@ MainWindow::MainWindow(const QString &userId, const QString &fullName, QWidget *
     welcomeLayout->addWidget(devLabel);
     welcomeLayout->addSpacing(20);
 
-    // ---------- 各功能页 ----------
+
     m_patient = new PatientWidget(m_userId, this);
     m_doctor  = new DoctorWidget(m_userId, this);
     m_dept    = new DeptWidget(m_userId, this);
@@ -89,8 +89,8 @@ MainWindow::MainWindow(const QString &userId, const QString &fullName, QWidget *
     buildToolBar();
 
     statusBar()->showMessage(QStringLiteral("当前用户：%1    开发者：%2 / %3")
-                             .arg(m_fullName, QLatin1String(DEV_STUDENT_ID),
-                                  QLatin1String(DEV_STUDENT_NAME)));
+                             .arg(m_fullName, QStringLiteral("2024414290428"),
+                                  QStringLiteral("莫琳")));
     showWelcome();
 }
 

@@ -11,7 +11,7 @@ QWidget *SexDelegate::createEditor(QWidget *parent,
     QComboBox *box = new QComboBox(parent);
     box->addItem(QStringLiteral("男"), 1);
     box->addItem(QStringLiteral("女"), 2);
-    // 选中后立即提交，保证 TableView 与数据库同步
+
     connect(box, QOverload<int>::of(&QComboBox::activated),
             this, &SexDelegate::commitAndClose);
     return box;

@@ -6,7 +6,7 @@
 class QLineEdit;
 class QLabel;
 
-// 登录界面：用户名/密码校验、注册、显示开发者信息
+
 class LoginWidget : public QWidget
 {
     Q_OBJECT
@@ -26,4 +26,4 @@ private:
     QLabel    *m_status;
 };
 
-#endif // LOGINWIDGET_H
+#endif

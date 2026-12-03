@@ -21,7 +21,7 @@
 
 namespace {
 
-// 医生编辑对话框（工号、姓名、所属科室）
+
 struct DoctorFields {
     QString no;
     QString name;
@@ -76,7 +76,7 @@ bool editDoctor(QWidget *parent, const QString &title,
     return true;
 }
 
-} // namespace
+}
 
 DoctorWidget::DoctorWidget(const QString &userId, QWidget *parent)
     : QWidget(parent), m_userId(userId)

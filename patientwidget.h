@@ -8,7 +8,7 @@ class QTableView;
 class QLineEdit;
 class QLabel;
 
-// 患者管理：QSqlTableModel + QTableView，查找/添加/删除/修改
+
 class PatientWidget : public QWidget
 {
     Q_OBJECT
@@ -30,7 +30,7 @@ private:
     int  selectedRow() const;
     void log(const QString &event);
     void showStatus(const QString &text);
-    // 检查身份证是否已存在（excludeId 为空表示新增，否则为修改时排除自身）
+
     bool idCardExists(const QString &card, const QString &excludeId);
 
     QSqlTableModel *m_model;
@@ -40,4 +40,4 @@ private:
     QString         m_userId;
 };
 
-#endif // PATIENTWIDGET_H
+#endif

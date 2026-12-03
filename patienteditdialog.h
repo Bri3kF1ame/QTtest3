@@ -10,7 +10,7 @@ class QDateEdit;
 class QDoubleSpinBox;
 class QSpinBox;
 
-// 新增 / 编辑患者信息对话框
+
 class PatientEditDialog : public QDialog
 {
     Q_OBJECT
@@ -39,4 +39,4 @@ private:
     bool       m_editing;
 };
 
-#endif // PATIENTEDITDIALOG_H
+#endif

@@ -54,7 +54,7 @@ PatientEditDialog::PatientEditDialog(const QSqlRecord &record, bool editing,
     m_age->setRange(0, 150);
     m_age->setReadOnly(true);
 
-    // 从记录填充（新增时 record 仅有字段名，值为空）
+
     m_id->setText(m_rec.value(QStringLiteral("ID")).toString().isEmpty()
                       ? QUuid::createUuid().toString(QUuid::WithoutBraces)
                       : m_rec.value(QStringLiteral("ID")).toString());

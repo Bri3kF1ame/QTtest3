@@ -30,7 +30,7 @@ LoginWidget::LoginWidget(QWidget *parent) : QWidget(parent)
     m_pass->setPlaceholderText(QStringLiteral("请输入密码"));
     m_pass->setClearButtonEnabled(true);
 
-    // 默认填入参考图中的测试账号，方便演示
+
     m_user->setText(QStringLiteral("admin"));
     m_pass->setText(QStringLiteral("123456"));
 
@@ -62,7 +62,7 @@ LoginWidget::LoginWidget(QWidget *parent) : QWidget(parent)
     btns->addStretch();
 
     auto *dev = new QLabel(QStringLiteral("开发者：学号 %1  姓名 %2")
-                           .arg(QLatin1String(DEV_STUDENT_ID), QLatin1String(DEV_STUDENT_NAME)), this);
+                           .arg(QStringLiteral("2024414290428"), QStringLiteral("莫琳")), this);
     dev->setAlignment(Qt::AlignCenter);
     dev->setStyleSheet(QStringLiteral("color:#666; font-size:10pt;"));
 

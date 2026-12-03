@@ -6,7 +6,7 @@
 class QSqlTableModel;
 class QTableView;
 
-// 科室信息管理
+
 class DeptWidget : public QWidget
 {
     Q_OBJECT
@@ -27,4 +27,4 @@ private:
     QString         m_userId;
 };
 
-#endif // DEPTWIDGET_H
+#endif

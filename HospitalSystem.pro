@@ -3,9 +3,8 @@ greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 CONFIG += c++17
 
-# 开发者信息（在“关于/状态栏”中显示）
-DEFINES += DEV_STUDENT_ID=\\\"20240000\\\" \
-           DEV_STUDENT_NAME=\\\"YourName\\\"
+DEFINES += DEV_STUDENT_ID=\\\\"2024414290428\\\\" \
+           DEV_STUDENT_NAME=\\\\"莫琳\\"
 
 TARGET = HospitalSystem
 TEMPLATE = app

@@ -3,7 +3,7 @@
 
 #include <QStyledItemDelegate>
 
-// 性别列自定义代理：用下拉框编辑，显示"男/女"，底层存 1/2
+
 class SexDelegate : public QStyledItemDelegate
 {
     Q_OBJECT
@@ -23,4 +23,4 @@ private slots:
     void commitAndClose();
 };
 
-#endif // SEXDELEGATE_H
+#endif
